@@ -1,0 +1,107 @@
+name: Update Projects Table
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Update public repositories table
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: bobiminchev-ops
+        run: |
+          python3 - << 'EOF'
+          import json
+          import os
+          import re
+          import urllib.error
+          import urllib.request
+
+          user = os.environ["GH_USER"]
+          token = os.environ["GITHUB_TOKEN"]
+          headers = {
+              "Accept": "application/vnd.github+json",
+              "Authorization": f"Bearer {token}",
+              "User-Agent": f"{user}-profile-updater",
+          }
+
+          def api_get(url):
+              req = urllib.request.Request(url, headers=headers)
+              try:
+                  with urllib.request.urlopen(req, timeout=15) as resp:
+                      return json.loads(resp.read().decode("utf-8"))
+              except urllib.error.HTTPError as e:
+                  if e.code == 404:
+                      return None
+                  raise
+
+          repos = api_get(f"https://api.github.com/users/{user}/repos?type=owner&per_page=100") or []
+
+          public_repos = [
+              r for r in repos
+              if not r.get("private")
+              and not r.get("fork")
+              and not r.get("archived")
+              and r.get("name", "").lower() != user.lower()
+          ]
+          public_repos.sort(key=lambda r: r.get("pushed_at", ""), reverse=True)
+
+          rows = [
+              "| Проект / Repository | Версия / Latest | Описание / Description |",
+              "| :--- | :---: | :--- |",
+          ]
+
+          for repo in public_repos:
+              name = repo["name"]
+              url = repo["html_url"]
+              desc = (repo.get("description") or "—").replace("|", "\\|").replace("\n", " ").strip()
+
+              release = api_get(f"https://api.github.com/repos/{user}/{name}/releases/latest")
+              if release and release.get("tag_name"):
+                  tag = release["tag_name"]
+                  rel_url = release.get("html_url", f"{url}/releases/latest")
+                  version_cell = f"[`{tag}`]({rel_url})"
+              else:
+                  version_cell = "—"
+
+              rows.append(f"| **[{name}]({url})** | {version_cell} | {desc} |")
+
+          table_md = "\n".join(rows)
+
+          with open("README.md", "r", encoding="utf-8") as f:
+              content = f.read()
+
+          pattern = r"(<!-- PROJECTS:START -->).*?(<!-- PROJECTS:END -->)"
+          new_content, count = re.subn(
+              pattern,
+              lambda m: f"{m.group(1)}\n{table_md}\n{m.group(2)}",
+              content,
+              flags=re.DOTALL,
+          )
+
+          if count == 0:
+              raise SystemExit("Markers <!-- PROJECTS:START --> and <!-- PROJECTS:END --> not found in README.md")
+
+          with open("README.md", "w", encoding="utf-8") as f:
+              f.write(new_content)
+          EOF
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet README.md; then
+            git add README.md
+            git commit -m "Auto-update public projects table"
+            git push
+          fi
