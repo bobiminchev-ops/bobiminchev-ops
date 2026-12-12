@@ -28,14 +28,14 @@ Here are some ideas to get you started:
 
 ## Проекти с отворен код / Open-Source Projects
 <!-- PROJECTS:START -->
-
-| Проект / Repository | Версия / Version | Описание / Description |
+| Проект / Repository | Версия / Latest | Описание / Description |
 | :--- | :---: | :--- |
-| **[ScienceExtreme](https://github.com/bobiminchev-ops/ScienceExtreme)** | `v2.0.0` | Двуезична (BG/EN) научна платформа (Python, Playwright, CustomTkinter), обединяваща 9 източника на данни за туризъм и хотелиерство (Booking.com, Google Maps, Eurostat, OECD, EU Tourism Dashboard, НСИ, НТР). / *Bilingual scientific research platform unifying 9 tourism & hospitality data sources.* |
-| **[Научна библиотека / Scientific Library](https://github.com/bobiminchev-ops/Nauchna-biblioteka-Scientific-Library)** | `v0.12` | Настолна офлайн библиотека за каталогизиране, OCR индексиране на книги и бързо пълнотекстово търсене (Windows, SQLite3). / *100% offline desktop library for book cataloging, OCR indexing, and full-text word search.* |
-| **[NETUM Book Scanner Pro](https://github.com/bobiminchev-ops/Book-Scanner)** | `v3.1` | Настолно приложение за дигитализиране на книги с документен скенер/камера NETUM и Gemini API OCR интеграция. / *Desktop book digitization utility for NETUM document cameras with Gemini API OCR.* |
-| **[ChargingScreen](https://github.com/bobiminchev-ops/ChargingScreen)** | `v2.0.1` | 100% офлайн Android екран при зареждане без реклами и без root — в помощ на възрастни хора със затруднено зрение и проблемни кабели/зарядни. / *Ad-free, no-root Android full-screen charging indicator designed for elderly users.* |
-
+| **[ChargingScreen](https://github.com/bobiminchev-ops/ChargingScreen)** | [`v2.0.1`](https://github.com/bobiminchev-ops/ChargingScreen/releases/tag/v2.0.1) | ChargingScreen - Full Screen Display Charging Preview |
+| **[ScienceExtreme](https://github.com/bobiminchev-ops/ScienceExtreme)** | [`2.0.0`](https://github.com/bobiminchev-ops/ScienceExtreme/releases/tag/2.0.0) | Научна платформа за извличане на данни за туризма. Scientific platform for tourism and hospitality research data. |
+| **[Nauchna-biblioteka-Scientific-Library](https://github.com/bobiminchev-ops/Nauchna-biblioteka-Scientific-Library)** | [`v0.12`](https://github.com/bobiminchev-ops/Nauchna-biblioteka-Scientific-Library/releases/tag/v0.12) | Научна библиотека - Това е научна библиотека за кодиране на книги и търсене по дума |
+| **[Book-Scanner](https://github.com/bobiminchev-ops/Book-Scanner)** | [`v3.1`](https://github.com/bobiminchev-ops/Book-Scanner/releases/tag/v3.1) | Това е скенер за дигитализиране на книги |
+| **[Bulgarian-AI-OCR-LOCAL-and-FAST-NO-INTERNET](https://github.com/bobiminchev-ops/Bulgarian-AI-OCR-LOCAL-and-FAST-NO-INTERNET)** | — | Преносим инсталатор за локален български AI (BgGPT Gemma-3-4B-IT на INSAIT) без Python, без администраторски права и без облак. Portable, zero-Python, zero-Admin Windows 10/11 installer for local Bulgarian AI (INSAIT BgGPT Gemma-3-4B-IT) with optional Hybrid OCR, Vision, and Scanned PDF Book support |
+| **[BgGPT-Legacy-AMD-Vulkan-Fix](https://github.com/bobiminchev-ops/BgGPT-Legacy-AMD-Vulkan-Fix)** | — | BgGPT-Legacy-AMD-Vulkan-Fix |
 <!-- PROJECTS:END -->
 ---
 
