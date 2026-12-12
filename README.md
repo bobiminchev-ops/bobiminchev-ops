@@ -1,4 +1,4 @@
-## Hi there 👋
+## Hi there 👋 Здравейте!
 
 <!--
 **bobiminchev-ops/bobiminchev-ops** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
