@@ -27,6 +27,7 @@ Here are some ideas to get you started:
 ---
 
 ## Проекти с отворен код / Open-Source Projects
+<!-- PROJECTS:START -->
 
 | Проект / Repository | Версия / Version | Описание / Description |
 | :--- | :---: | :--- |
@@ -35,6 +36,7 @@ Here are some ideas to get you started:
 | **[NETUM Book Scanner Pro](https://github.com/bobiminchev-ops/Book-Scanner)** | `v3.1` | Настолно приложение за дигитализиране на книги с документен скенер/камера NETUM и Gemini API OCR интеграция. / *Desktop book digitization utility for NETUM document cameras with Gemini API OCR.* |
 | **[ChargingScreen](https://github.com/bobiminchev-ops/ChargingScreen)** | `v2.0.1` | 100% офлайн Android екран при зареждане без реклами и без root — в помощ на възрастни хора със затруднено зрение и проблемни кабели/зарядни. / *Ad-free, no-root Android full-screen charging indicator designed for elderly users.* |
 
+<!-- PROJECTS:END -->
 ---
 
 ## Технологии и фокус / Stack & Focus
