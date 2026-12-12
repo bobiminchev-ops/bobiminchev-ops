@@ -57,8 +57,8 @@ jobs:
           public_repos.sort(key=lambda r: r.get("pushed_at", ""), reverse=True)
 
           rows = [
-              "| Проект / Repository | Версия / Latest | Описание / Description |",
-              "| :--- | :---: | :--- |",
+              "| Проект / Repository | Версия / Latest | Изтегляния / Downloads | Описание / Description |",
+              "| :--- | :---: | :---: | :--- |",
           ]
 
           for repo in public_repos:
@@ -71,10 +71,13 @@ jobs:
                   tag = release["tag_name"]
                   rel_url = release.get("html_url", f"{url}/releases/latest")
                   version_cell = f"[`{tag}`]({rel_url})"
+                  badge_url = f"https://img.shields.io/github/downloads/{user}/{name}/total?label=Total&color=2ea44f"
+                  downloads_cell = f"[![Downloads]({badge_url})]({rel_url})"
               else:
                   version_cell = "—"
+                  downloads_cell = "—"
 
-              rows.append(f"| **[{name}]({url})** | {version_cell} | {desc} |")
+              rows.append(f"| **[{name}]({url})** | {version_cell} | {downloads_cell} | {desc} |")
 
           table_md = "\n".join(rows)
 
