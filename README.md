@@ -15,8 +15,6 @@ Here are some ideas to get you started:
 - ⚡ Fun fact: ...
 -->
 # Boris G. Minchev — GTBM Labs
-[![GitHub Downloads](https://img.shields.io/github/downloads/bobiminchev-ops/ScienceExtreme/total?style=for-the-badge&logo=github&logoColor=white&label=DOWNLOADS&color=2ea44f)](https://github.com/bobiminchev-ops/ScienceExtreme/releases/latest)
-
 
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--5773--6651-A6CE39?style=for-the-badge&logo=orcid&logoColor=white)](https://orcid.org/0009-0006-5773-6651)
 [![Zenodo DOI](https://img.shields.io/badge/ScienceExtreme_DOI-10.5281%2Fzenodo.25038095-007ec6?style=for-the-badge&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25038095)
